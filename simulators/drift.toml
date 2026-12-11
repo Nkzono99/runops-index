@@ -1,0 +1,32 @@
+name = "drift"
+title = "DRIFT"
+summary = "帯電ダスト粒子の放出・飛翔・衝突を、与えた場の中で時間正方向に追うテスト粒子シミュレーター"
+use_for = [
+  "EMSES などが出した電場の中での、帯電ダストの放出から衝突・脱出までの軌道と統計",
+  "帯電モデル（平衡、電流バランス、確率的）や放出分布の違いが輸送に与える影響",
+]
+not_for = [
+  "ダストがプラズマや場に与える影響（場は与えたまま変えない）",
+  "実ケースの物理検証はまだ途中（リポジトリの計画書を参照）",
+  "pip では Python 側だけが入り、drift-sim（Fortran 本体）は入らない。DRIFT の checkout で build し、runops.toml の executable にその path を書く",
+  "drift-sim は途中から再開できないので、runo new --continue は使えない",
+]
+source = "https://github.com/Nkzono99/DRIFT"
+docs = "https://github.com/Nkzono99/DRIFT/blob/main/docs/usage.md"
+access = "public"
+license = "Apache-2.0"
+
+[adapter]
+package = "drift-simulator @ git+https://github.com/Nkzono99/DRIFT@v0.2.0"
+provided_by = "upstream"
+runops = ">=2.13"
+executable = "drift-sim"
+continue = false
+checks_inputs = true
+
+[verification]
+level = "experimental"
+tested_versions = "0.2.0"
+evidence = [
+  "runops adapter のテスト（tests/test_runops_adapter.py）",
+]

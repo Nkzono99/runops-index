@@ -1,0 +1,33 @@
+name = "beach"
+title = "BEACH"
+summary = "三角形メッシュで表した物体表面の帯電を、境界要素法の電場と荷電粒子の追跡で求める（BEM + 電荷蓄積）"
+use_for = [
+  "月面レゴリス粒子、岩、探査機などの表面の帯電の時間発展と、平衡に近い表面電位",
+  "光電子・二次電子放出、浮遊導体、x・y 周期セルを含む表面帯電",
+  "外部シースモデル（sheath-model）と接続した、日照面・日周変化のある月面の帯電",
+]
+not_for = [
+  "プラズマ自身の空間電荷が作る電場（場は表面電荷だけから求めるテスト粒子法）",
+  "磁場の時間変化や電磁波を伴う現象",
+]
+source = "https://github.com/Nkzono99/BEACH"
+docs = "https://nkzono99.github.io/BEACH/"
+access = "public"
+license = "Apache-2.0"
+
+[adapter]
+package = "beach-bem>=4.6.1"
+provided_by = "upstream"
+runops = ">=2.13"
+executable = "beach"
+continue = true
+checks_inputs = false
+
+[verification]
+level = "tested"
+tested_versions = "4.6.1"
+evidence = [
+  "L1/L2 の自動テストと物理契約テスト（GitHub Actions の portable-l2、physics-contracts）",
+  "リリース前の物理ゲート（make test-physics-release）",
+  "runops adapter のテスト（tests/python/tooling/test_runops_adapter.py）",
+]

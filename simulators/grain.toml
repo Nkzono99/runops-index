@@ -1,0 +1,32 @@
+name = "grain"
+title = "GRAIN"
+summary = "月面レゴリスのような微粒子の層を 3 次元の個別要素法（DEM）で堆積させ、充填構造と接触帯電を求める"
+use_for = [
+  "球・球集合・CT 由来の level-set 剛体の堆積、振動、付着を含む粒子層の充填構造",
+  "接触帯電（donor-acceptor モデル）と Coulomb 力を含む粒子層",
+  "BEACH の case に渡す不規則な粒子配置の生成",
+]
+not_for = [
+  "流体やプラズマとの連成",
+  "球集合と level-set 剛体の機能は実験的（制約は docs/guide の各ページ）",
+]
+source = "https://github.com/Nkzono99/GRAIN"
+docs = "https://github.com/Nkzono99/GRAIN/blob/main/docs/README.md"
+access = "public"
+license = "MPL-2.0 AND MIT AND Apache-2.0 AND LicenseRef-NIST-Data"
+
+[adapter]
+package = "grain-dem @ git+https://github.com/Nkzono99/GRAIN.git@v0.5.0"
+provided_by = "upstream"
+runops = ">=2.13"
+executable = "grain-sim"
+continue = true
+checks_inputs = false
+
+[verification]
+level = "tested"
+tested_versions = "0.5.0"
+evidence = [
+  "検証の要約 https://github.com/Nkzono99/GRAIN/blob/main/docs/validation.md",
+  "GitHub Actions の debug/release、CLI 契約、Python、runops の各テスト",
+]

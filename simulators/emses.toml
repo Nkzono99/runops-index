@@ -1,0 +1,31 @@
+name = "emses"
+title = "MPIEMSES3D"
+summary = "OhHelp で負荷分散する 3 次元の電磁・静電粒子（PIC）シミュレーションで、宇宙機・天体表面とプラズマの相互作用を解く"
+use_for = [
+  "宇宙機や月面の地形・縦孔のまわりのプラズマ構造と表面帯電（導体・誘電体）",
+  "光電子シース、太陽風との相互作用、局所磁場のある環境",
+  "DRIFT などのテスト粒子計算に渡す電場・プラズマの場",
+]
+not_for = [
+  "物体の内部の物理（物体は境界条件として扱う）",
+  "格子より小さいダスト粒子の個々の軌道（EMSES の場を DRIFT に渡す）",
+]
+source = "https://github.com/CS12-Laboratory/MPIEMSES3D"
+access = "private"
+license = "本体はリポジトリの LICENSE を参照（一部は不明確）、adapter の mpiemses3d-tools は MIT"
+
+[adapter]
+package = "mpiemses3d-tools>=4.29.0"
+provided_by = "upstream"
+runops = ">=2.13"
+executable = "mpiemses3D"
+continue = true
+checks_inputs = true
+
+[verification]
+level = "tested"
+tested_versions = "4.29.0"
+evidence = [
+  "Miyake and Usui (2009), Phys. Plasmas 16, 062904, doi:10.1063/1.3147922",
+  "統合テストとベンチマーク（リポジトリ内の test/integration、CS12-Laboratory/EMSES-benchmarks）",
+]
