@@ -21,6 +21,7 @@ package = "drift-simulator @ git+https://github.com/Nkzono99/DRIFT@v0.2.0"
 provided_by = "upstream"
 runops = ">=2.13"
 executable = "drift-sim"
+ships_executable = false
 continue = false
 checks_inputs = true
 

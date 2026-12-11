@@ -2,7 +2,8 @@
 
 [runops](https://github.com/Nkzono99/runops) で運用できるシミュレータの索引です。どのシミュレータが
 何に使えて、どこまで検証されていて、どの package が runops の adapter を持つかを 1 か所にまとめます。
-一覧は [INDEX.md](INDEX.md) です。
+一覧は [INDEX.md](INDEX.md) です。`runo init NAME`（runops 2.14 以降）は `simulators/NAME.toml` を読み、
+`[adapter]` の package と実行ファイルを `runops.toml` に書きます。
 
 エージェントは、計算の相談を受けたらまず INDEX.md を読み、問いに合うシミュレータと、その検証の
 程度を確かめてから選びます。研究に使う計算では、`tested` 以上のものを使います。
@@ -25,7 +26,8 @@ INDEX.md                 simulators/ から生成した一覧（tools/build_inde
 | `[adapter].package` | runops の adapter（`runops.adapters` entry point）を含む package の pip 指定 |
 | `[adapter].provided_by` | `upstream`（シミュレータ自身の package）か `index`（この索引の `adapters/<name>/`） |
 | `[adapter].runops` | adapter が前提とする runops の版 |
-| `[adapter].executable`, `continue`, `checks_inputs` | 実行ファイル名、`runo new --continue` の対応、入力検査（`check_inputs`）の有無 |
+| `[adapter].executable`, `ships_executable` | 実行ファイル名と、package を入れるとその実行ファイルも入るか。`false` なら `runo init` は `resolver_mode = "local_executable"` を書き、build した実行ファイルの path を指定するよう案内する |
+| `[adapter].continue`, `checks_inputs` | `runo new --continue` の対応、入力検査（`check_inputs`）の有無 |
 | `[verification].level` | 下の 3 段階 |
 | `[verification].tested_versions` | adapter と組み合わせて確かめたシミュレータの版 |
 | `[verification].evidence` | 検証の根拠（論文、検証文書、テスト） |

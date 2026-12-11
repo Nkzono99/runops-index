@@ -20,7 +20,9 @@ PROVIDERS = ("upstream", "index")
 ACCESS = ("public", "private")
 REQUIRED = {
     "": ("name", "title", "summary", "use_for", "not_for", "source", "access", "license"),
-    "adapter": ("package", "provided_by", "runops", "executable", "continue", "checks_inputs"),
+    "adapter": (
+        "package", "provided_by", "runops", "executable", "ships_executable", "continue", "checks_inputs",
+    ),
     "verification": ("level", "tested_versions", "evidence"),
 }
 
@@ -43,6 +45,9 @@ def problems(path: Path, entry: dict) -> list[str]:
     if entry.get("access") not in ACCESS:
         out.append(f"access must be one of {ACCESS}")
     adapter, check = entry.get("adapter", {}), entry.get("verification", {})
+    for key in ("ships_executable", "continue", "checks_inputs"):
+        if key in adapter and not isinstance(adapter[key], bool):
+            out.append(f"adapter.{key} must be true or false")
     if adapter.get("provided_by") not in PROVIDERS:
         out.append(f"adapter.provided_by must be one of {PROVIDERS}")
     if adapter.get("provided_by") == "index" and not (ROOT / "adapters" / path.stem).is_dir():
@@ -82,7 +87,9 @@ def render(entries: list[dict]) -> str:
             "",
             f"- source: {e['source']}（{e['access']}、license: {e['license']}）",
             f"- package: `{a['package']}`（adapter: {a['provided_by']}、runops {a['runops']}、"
-            f"実行ファイル `{a['executable']}`）",
+            f"実行ファイル `{a['executable']}`"
+            + ("" if a["ships_executable"] else "。package では入らず、build して path を指定する")
+            + "）",
             f"- `runo new --continue`: {'対応' if a['continue'] else '非対応'}"
             f"、入力検査（`check_inputs`）: {'あり' if a['checks_inputs'] else 'なし'}",
             f"- 検証: **{v['level']}**（確認した版 {v['tested_versions']}）",

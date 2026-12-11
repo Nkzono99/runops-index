@@ -40,7 +40,7 @@
 **DRIFT** — 帯電ダスト粒子の放出・飛翔・衝突を、与えた場の中で時間正方向に追うテスト粒子シミュレーター
 
 - source: https://github.com/Nkzono99/DRIFT（public、license: Apache-2.0）
-- package: `drift-simulator @ git+https://github.com/Nkzono99/DRIFT@v0.2.0`（adapter: upstream、runops >=2.13、実行ファイル `drift-sim`）
+- package: `drift-simulator @ git+https://github.com/Nkzono99/DRIFT@v0.2.0`（adapter: upstream、runops >=2.13、実行ファイル `drift-sim`。package では入らず、build して path を指定する）
 - `runo new --continue`: 非対応、入力検査（`check_inputs`）: あり
 - 検証: **experimental**（確認した版 0.2.0）
 
@@ -65,7 +65,7 @@
 **MPIEMSES3D** — OhHelp で負荷分散する 3 次元の電磁・静電粒子（PIC）シミュレーションで、宇宙機・天体表面とプラズマの相互作用を解く
 
 - source: https://github.com/CS12-Laboratory/MPIEMSES3D（private、license: 本体はリポジトリの LICENSE を参照（一部は不明確）、adapter の mpiemses3d-tools は MIT）
-- package: `mpiemses3d-tools>=4.29.0`（adapter: upstream、runops >=2.13、実行ファイル `mpiemses3D`）
+- package: `mpiemses3d-tools>=4.29.0`（adapter: upstream、runops >=2.13、実行ファイル `mpiemses3D`。package では入らず、build して path を指定する）
 - `runo new --continue`: 対応、入力検査（`check_inputs`）: あり
 - 検証: **tested**（確認した版 4.29.0）
 
@@ -90,7 +90,7 @@
 **GRAIN** — 月面レゴリスのような微粒子の層を 3 次元の個別要素法（DEM）で堆積させ、充填構造と接触帯電を求める
 
 - source: https://github.com/Nkzono99/GRAIN（public、license: MPL-2.0 AND MIT AND Apache-2.0 AND LicenseRef-NIST-Data）
-- package: `grain-dem @ git+https://github.com/Nkzono99/GRAIN.git@v0.5.0`（adapter: upstream、runops >=2.13、実行ファイル `grain-sim`）
+- package: `grain-dem @ git+https://github.com/Nkzono99/GRAIN.git@v0.5.0`（adapter: upstream、runops >=2.13、実行ファイル `grain-sim`。package では入らず、build して path を指定する）
 - `runo new --continue`: 対応、入力検査（`check_inputs`）: なし
 - 検証: **tested**（確認した版 0.5.0）
 

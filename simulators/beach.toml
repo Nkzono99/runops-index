@@ -20,6 +20,7 @@ package = "beach-bem>=4.6.1"
 provided_by = "upstream"
 runops = ">=2.13"
 executable = "beach"
+ships_executable = true
 continue = true
 checks_inputs = false
 

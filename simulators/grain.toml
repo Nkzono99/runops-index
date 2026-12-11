@@ -20,6 +20,7 @@ package = "grain-dem @ git+https://github.com/Nkzono99/GRAIN.git@v0.5.0"
 provided_by = "upstream"
 runops = ">=2.13"
 executable = "grain-sim"
+ships_executable = false
 continue = true
 checks_inputs = false
 
